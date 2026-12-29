@@ -51,7 +51,7 @@ if command -v gh >/dev/null && gh auth status >/dev/null 2>&1; then
     gh api -X POST "repos/$REPO/environments/$stage/deployment-branch-policies" -f name=main >/dev/null 2>&1 || true
   done
   gh variable set AWS_ACCOUNT_ID --repo "$REPO" --body "$ACCOUNT_ID"
-  say "Done. Push to main to deploy dev. Prod then waits for your approval in the Actions tab."
+  say "Done. Push to main to deploy dev. Prod stays off until you set the repository variable DEPLOY_PROD to true."
 else
   cat <<EOF
 

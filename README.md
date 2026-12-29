@@ -33,8 +33,11 @@ You need the AWS CLI (signed in as an administrator), Terraform 1.11 or newer, a
 
 ```bash
 scripts/setup.sh        # once: state bucket, deploy roles, GitHub environments
-git push                # main deploys dev, then waits for your approval to deploy prod
+git push                # main deploys dev
 ```
+
+Prod is off at first. To turn it on, add the repository variable `DEPLOY_PROD` with the value `true` under Settings >
+Secrets and variables > Actions > Variables. Each push then also asks for your approval to deploy prod.
 
 Or deploy from your computer with `scripts/deploy.sh dev`.
 

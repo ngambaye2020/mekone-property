@@ -5,6 +5,13 @@ updates:
     schedule: { interval: weekly }
     groups:
       minor-and-patch: { update-types: [minor, patch] }
+    ignore:
+      # typescript-eslint doesn't support TypeScript 7 yet. Remove this when it does.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+      # Keep these types on the Node version that Lambda runs (24).
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }

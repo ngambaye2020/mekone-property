@@ -1,4 +1,4 @@
-# main -> tests -> dev -> your approval -> prod. It does nothing in AWS until scripts/setup.sh has run.
+# main -> tests -> dev. With DEPLOY_PROD = true, then also your approval -> prod. It does nothing in AWS until scripts/setup.sh has run.
 name: Deploy
 
 on:
@@ -8,10 +8,6 @@ on:
 
 permissions:
   contents: read
-
-concurrency:
-  group: deploy
-  cancel-in-progress: false
 
 jobs:
   ci:
@@ -25,6 +21,10 @@ jobs:
     if: vars.AWS_ACCOUNT_ID != '' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: dev
+    # One deploy per stage at a time. A prod approval that is still open doesn't hold up dev.
+    concurrency:
+      group: deploy-dev
+      cancel-in-progress: false
     timeout-minutes: 45
     permissions:
       contents: read
@@ -49,8 +49,13 @@ jobs:
 
   prod:
     needs: dev
+    # Off until you add the repository variable DEPLOY_PROD with the value true.
+    if: vars.DEPLOY_PROD == 'true'
     runs-on: ubuntu-latest
     environment: prod
+    concurrency:
+      group: deploy-prod
+      cancel-in-progress: false
     timeout-minutes: 45
     permissions:
       contents: read
