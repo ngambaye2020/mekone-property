@@ -1,0 +1,159 @@
+@import 'tailwindcss';
+
+/* Colors come from the building in the logo photo: steel cladding, brick and glass. Keep design/tokens.json in step. */
+:root {
+  --steel: #27303a;
+  --ink: #1b2229;
+  --concrete: #eef1f3;
+  --line: #ccd4da;
+  --glass: #1f6391;
+  --glass-light: #d7e8f3;
+  --brick: #96402f;
+  --brick-light: #f7e7e3;
+  --lamp: #f2c14e;
+  --leaf: #2c6b4a;
+  --leaf-light: #dff0e6;
+}
+
+@theme inline {
+  --font-sans: 'Sarabun', system-ui, sans-serif;
+  --font-display: 'Fahkwang', 'Sarabun', sans-serif;
+  --color-background: #ffffff;
+  --color-foreground: var(--ink);
+  --color-primary: var(--glass);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--concrete);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--concrete);
+  --color-muted-foreground: #55626d;
+  --color-destructive: var(--brick);
+  --color-destructive-foreground: #ffffff;
+  --color-border: var(--line);
+  --color-input: #8b98a3;
+  --color-ring: var(--glass);
+  --color-steel: var(--steel);
+  --color-lamp: var(--lamp);
+  --color-glass-light: var(--glass-light);
+  --color-brick: var(--brick);
+  --color-brick-light: var(--brick-light);
+  --color-leaf: var(--leaf);
+  --color-leaf-light: var(--leaf-light);
+  --radius-md: 3px;
+  --radius-lg: 5px;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    color: var(--color-foreground);
+    background: var(--color-background);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  h2 {
+    font-size: 1.375rem;
+    font-weight: 600;
+  }
+  h3 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+  :focus-visible {
+    outline: 3px solid var(--glass);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .site-nav {
+    background: var(--steel);
+    color: #ffffff;
+  }
+  .site-nav :focus-visible {
+    outline-color: var(--lamp);
+  }
+  .site-nav-top {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .site-nav-bottom {
+    margin-top: auto;
+  }
+  .site-nav-inner {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: 0.625rem 1rem;
+  }
+  .site-brand {
+    display: inline-flex;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+  }
+  .site-logo {
+    flex: none;
+  }
+}
+
+/* The door strip. One leaf swings open to show the stage that you are in. */
+.door {
+  position: relative;
+  aspect-ratio: 5 / 8;
+  background: var(--glass-light);
+  border: 4px solid var(--steel);
+  border-bottom-width: 0;
+  perspective: 500px;
+}
+.door-leaf {
+  position: absolute;
+  inset: 0;
+  background: var(--steel);
+  transform-origin: left;
+}
+.door-leaf::before {
+  content: '';
+  position: absolute;
+  inset: 12% 18% 52%;
+  border: 2px solid #ffffff38;
+}
+.door-leaf::after {
+  content: '';
+  position: absolute;
+  right: 9%;
+  top: 54%;
+  width: 9%;
+  min-width: 5px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--lamp);
+}
+.door[data-state='current'] {
+  background: linear-gradient(var(--lamp), #fbe7b4);
+}
+.door[data-state='current'] .door-leaf {
+  transform: rotateY(58deg);
+}
+.door[data-state='done'] .door-leaf {
+  background: var(--leaf);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .door-leaf {
+    transition: transform 500ms ease-out;
+  }
+}

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.turbo/
+coverage/
+playwright-report/
+test-results/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+.build/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log

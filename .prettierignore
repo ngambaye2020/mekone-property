@@ -1,0 +1,7 @@
+**/dist
+**/.turbo
+**/.terraform
+apps/web/src/gql
+package-lock.json
+playwright-report
+test-results

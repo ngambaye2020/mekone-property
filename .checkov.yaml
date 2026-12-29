@@ -1,0 +1,50 @@
+# Checks that don't fit a low-cost serverless app. Remove a line to turn its check back on.
+framework: [terraform]
+directory: [infra/terraform]
+compact: true
+quiet: true
+skip-check:
+  # Customer-managed KMS keys: AWS-managed encryption is on everywhere, and each own key costs money.
+  - CKV_AWS_119
+  - CKV_AWS_145
+  - CKV_AWS_158
+  - CKV_AWS_173
+  - CKV_AWS_297
+  - CKV_AWS_26
+  # WAF: about $5 or more a month per stage. Add it before real use. See docs/go-live.md.
+  - CKV_AWS_68
+  - CKV2_AWS_47
+  # A custom domain and certificate: the site uses the CloudFront address for now.
+  - CKV_AWS_174
+  - CKV2_AWS_42
+  # HSTS is on for a year, but without preload. That is hard to undo, so decide once you have a domain.
+  - CKV_AWS_259
+  # CloudFront and S3 access logs, second region, failover and country blocking.
+  - CKV_AWS_86
+  - CKV_AWS_18
+  - CKV_AWS_144
+  - CKV_AWS_310
+  - CKV_AWS_374
+  - CKV2_AWS_62
+  # Lambda in a VPC, code signing, reserved concurrency and dead-letter queues.
+  - CKV_AWS_117
+  - CKV_AWS_272
+  - CKV_AWS_115
+  - CKV_AWS_116
+  # Lambda tracing is on. Step Functions keeps its own 90-day history.
+  - CKV_AWS_284
+  - CKV_AWS_285
+  # The website bucket only holds build output, and file versions are on in prod.
+  - CKV_AWS_21
+  - CKV2_AWS_61
+  # Log retention is 14 days in dev and 90 in prod.
+  - CKV_AWS_338
+  # The graphql function verifies the token itself, and Stripe signs its webhooks.
+  - CKV_AWS_309
+  # Dev has no point-in-time recovery.
+  - CKV_AWS_28
+  # The deploy role manages services whose resources can't be limited by name. A permissions boundary caps it.
+  - CKV_AWS_107
+  - CKV_AWS_109
+  - CKV_AWS_111
+  - CKV_AWS_356
