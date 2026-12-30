@@ -14,6 +14,7 @@ import * as apps from '../services/applications.ts';
 import * as leases from '../services/leases.ts';
 import * as payments from '../services/payments.ts';
 import * as props from '../services/properties.ts';
+import { countVisit } from '../services/visitors.ts';
 import { getProperty, getUnit, openApplication, openLease, requireManager } from '../services/shared.ts';
 
 export interface Context {
@@ -107,6 +108,8 @@ export const resolvers = {
     simulateBank: signedIn((d, a, x: { paymentId: string; outcome: 'SETTLED' | 'FAILED' | 'RETURNED' }) =>
       payments.simulateBank(d, a, x.paymentId, x.outcome),
     ),
+    countVisit: (_: unknown, { visitorId }: { visitorId?: string | null }, { deps }: Context) =>
+      countVisit(deps, visitorId),
   },
 
   Unit: { property: (u: UnitRec, _: unknown, { deps }: Context) => getProperty(deps, u.propertyId) },

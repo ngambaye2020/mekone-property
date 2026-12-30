@@ -120,3 +120,21 @@ test('apply, sign, move in and move out with a roommate', async ({ page, request
   await expect(page.getByRole('link', { name: 'Open the itemized statement (PDF)' })).toBeVisible();
   await expect(page.getByText('$1,050.00').first()).toBeVisible();
 });
+
+test('counts a browser once', async ({ page, browser }) => {
+  const count = async (p: Page) => {
+    await p.goto('/');
+    const label = await p.getByLabel(/unique visitors$/).getAttribute('aria-label');
+    return Number.parseInt((label ?? '').replaceAll(',', ''), 10);
+  };
+  const first = await count(page);
+  expect(await count(page)).toBe(first);
+  const other = await browser.newContext();
+  const second = await other.newPage();
+  await second.goto('http://localhost:5173/');
+  await expect(second.getByLabel(`${first + 1} unique visitors`)).toBeVisible();
+  await second.setViewportSize({ width: 360, height: 700 });
+  await second.getByRole('navigation', { name: 'Footer' }).scrollIntoViewIfNeeded();
+  if (process.env.SHOT) await second.screenshot({ path: process.env.SHOT });
+  await other.close();
+});

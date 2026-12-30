@@ -350,6 +350,15 @@ describe('graphql', () => {
     expect(code(await call('{ myLeases { id } }', null))).toBe('UNAUTHENTICATED');
     expect(code(await call('{ units { id } }', ana))).toBe('FORBIDDEN');
   });
+  it('counts each browser once, even when visits arrive together', async () => {
+    const visit = (visitorId: string | null) =>
+      call('mutation($visitorId: ID) { countVisit(visitorId: $visitorId) }', null, { visitorId });
+    const [a, b, c] = [crypto.randomUUID(), crypto.randomUUID(), crypto.randomUUID()];
+    await Promise.all([a, a, b, c].map(visit));
+    expect((await visit(a)).data.countVisit).toBe(3);
+    expect((await visit(null)).data.countVisit).toBe(3);
+    expect(code(await visit('not-an-id'))).toBe('BAD_USER_INPUT');
+  });
   it("hides other people's records and hides screening results from applicants", async () => {
     const app = await apply(person('x+lowcredit@example.com'));
     const q = 'query($id: ID!) { application(id: $id) { status review { creditScore reasons } } }';

@@ -19,6 +19,7 @@ type Documents = {
     "\n  mutation ConfirmUpload($leaseId: ID!, $photoId: ID!) {\n    confirmPhotoUpload(leaseId: $leaseId, photoId: $photoId) {\n      id\n    }\n  }\n": typeof types.ConfirmUploadDocument,
     "\n  query Config {\n    config {\n      demoPayments\n    }\n  }\n": typeof types.ConfigDocument,
     "\n  mutation Simulate($paymentId: ID!, $outcome: BankOutcome!) {\n    simulateBank(paymentId: $paymentId, outcome: $outcome) {\n      id\n      status\n    }\n  }\n": typeof types.SimulateDocument,
+    "\n  mutation CountVisit($visitorId: ID) {\n    countVisit(visitorId: $visitorId)\n  }\n": typeof types.CountVisitDocument,
     "\n  query Account {\n    myApplications {\n      id\n      unitLabel\n      status\n    }\n    myLeases {\n      id\n      unitLabel\n      status\n    }\n    notifications {\n      id\n      title\n      body\n      link\n      createdAt\n    }\n  }\n": typeof types.AccountDocument,
     "\n  query Application($id: ID!) {\n    application(id: $id) {\n      id\n      unitLabel\n      status\n      phone\n      employer\n      statedMonthlyIncome\n      desiredMoveIn\n      notice\n      leaseId\n      applicant {\n        name\n        email\n      }\n      roommates {\n        name\n        email\n      }\n      payments {\n        id\n        purpose\n        total\n        status\n        createdAt\n        note\n      }\n      review {\n        creditScore\n        evictionsLast7Years\n        verifiedMonthlyIncome\n        reasons\n        decidedBy\n      }\n    }\n  }\n": typeof types.ApplicationDocument,
     "\n  mutation Decide($id: ID!, $approve: Boolean!, $reason: String!) {\n    decideApplication(id: $id, approve: $approve, reason: $reason) {\n      id\n      status\n    }\n  }\n": typeof types.DecideDocument,
@@ -49,6 +50,7 @@ const documents: Documents = {
     "\n  mutation ConfirmUpload($leaseId: ID!, $photoId: ID!) {\n    confirmPhotoUpload(leaseId: $leaseId, photoId: $photoId) {\n      id\n    }\n  }\n": types.ConfirmUploadDocument,
     "\n  query Config {\n    config {\n      demoPayments\n    }\n  }\n": types.ConfigDocument,
     "\n  mutation Simulate($paymentId: ID!, $outcome: BankOutcome!) {\n    simulateBank(paymentId: $paymentId, outcome: $outcome) {\n      id\n      status\n    }\n  }\n": types.SimulateDocument,
+    "\n  mutation CountVisit($visitorId: ID) {\n    countVisit(visitorId: $visitorId)\n  }\n": types.CountVisitDocument,
     "\n  query Account {\n    myApplications {\n      id\n      unitLabel\n      status\n    }\n    myLeases {\n      id\n      unitLabel\n      status\n    }\n    notifications {\n      id\n      title\n      body\n      link\n      createdAt\n    }\n  }\n": types.AccountDocument,
     "\n  query Application($id: ID!) {\n    application(id: $id) {\n      id\n      unitLabel\n      status\n      phone\n      employer\n      statedMonthlyIncome\n      desiredMoveIn\n      notice\n      leaseId\n      applicant {\n        name\n        email\n      }\n      roommates {\n        name\n        email\n      }\n      payments {\n        id\n        purpose\n        total\n        status\n        createdAt\n        note\n      }\n      review {\n        creditScore\n        evictionsLast7Years\n        verifiedMonthlyIncome\n        reasons\n        decidedBy\n      }\n    }\n  }\n": types.ApplicationDocument,
     "\n  mutation Decide($id: ID!, $approve: Boolean!, $reason: String!) {\n    decideApplication(id: $id, approve: $approve, reason: $reason) {\n      id\n      status\n    }\n  }\n": types.DecideDocument,
@@ -108,6 +110,10 @@ export function graphql(source: "\n  query Config {\n    config {\n      demoPay
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  mutation Simulate($paymentId: ID!, $outcome: BankOutcome!) {\n    simulateBank(paymentId: $paymentId, outcome: $outcome) {\n      id\n      status\n    }\n  }\n"): (typeof documents)["\n  mutation Simulate($paymentId: ID!, $outcome: BankOutcome!) {\n    simulateBank(paymentId: $paymentId, outcome: $outcome) {\n      id\n      status\n    }\n  }\n"];
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  mutation CountVisit($visitorId: ID) {\n    countVisit(visitorId: $visitorId)\n  }\n"): (typeof documents)["\n  mutation CountVisit($visitorId: ID) {\n    countVisit(visitorId: $visitorId)\n  }\n"];
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

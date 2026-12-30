@@ -44,6 +44,9 @@ export const typeDefs = /* GraphQL */ `
 
     "Stands in for the bank while payments are mocked."
     simulateBank(paymentId: ID!, outcome: BankOutcome!): Payment!
+
+    "Counts this browser once and returns the number of unique visitors. Open to everyone."
+    countVisit(visitorId: ID): Int!
   }
 
   type Config {

@@ -6,6 +6,7 @@ import { ConfigQuery } from '@/components/payments';
 import { BottomNav, TopNav } from '@/components/site-nav';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/auth';
+import { useVisitorCount } from '@/lib/use-visitor-count';
 import { cn } from '@/lib/utils';
 import { AccountPage } from '@/pages/account';
 import { ApplicationPage } from '@/pages/application';
@@ -88,6 +89,7 @@ function Private({ children, manager = false }: { children: ReactNode; manager?:
 }
 
 export function App() {
+  const visitors = useVisitorCount();
   return (
     <div className="flex min-h-dvh flex-col">
       <TopNav />
@@ -119,7 +121,7 @@ export function App() {
           />
         </Routes>
       </main>
-      <BottomNav />
+      <BottomNav visitors={visitors} />
     </div>
   );
 }

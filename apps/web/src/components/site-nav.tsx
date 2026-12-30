@@ -17,10 +17,10 @@ export function TopNav() {
   );
 }
 
-export function BottomNav() {
+export function BottomNav({ visitors }: { visitors: number | null }) {
   return (
     <nav className="site-nav site-nav-bottom" aria-label="Footer">
-      <div className="site-nav-inner">
+      <div className="site-nav-inner flex items-center justify-between gap-4">
         <a className="site-brand" href="/">
           &nbsp;
           <img
@@ -31,6 +31,16 @@ export function BottomNav() {
           />
           &nbsp; <span style={{ fontSize: '16px', fontFamily: 'Fahkwang' }}>CLEAN RENTAL WORKFLOW</span>
         </a>
+        {visitors !== null && (
+          <span
+            role="img"
+            aria-label={`${visitors.toLocaleString('en-US')} unique visitors`}
+            title="Unique visitors"
+            style={{ fontSize: '16px', fontFamily: 'Fahkwang' }}
+          >
+            {visitors.toLocaleString('en-US')}
+          </span>
+        )}
       </div>
     </nav>
   );

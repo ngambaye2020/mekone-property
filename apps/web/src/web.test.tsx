@@ -27,11 +27,12 @@ describe('navigation bars', () => {
     render(
       <>
         <TopNav />
-        <BottomNav />
+        <BottomNav visitors={1234} />
       </>,
     );
     expect(screen.getByText('MEKONE, PROPERTY MANAGEMENT')).toBeInTheDocument();
     expect(screen.getByText('CLEAN RENTAL WORKFLOW')).toBeInTheDocument();
+    expect(screen.getByLabelText('1,234 unique visitors')).toHaveTextContent('1,234');
     for (const image of screen.getAllByAltText('REZOSOCIO - LIFE STYLE'))
       expect(image).toHaveAttribute('src', '/mek.JPG');
   });

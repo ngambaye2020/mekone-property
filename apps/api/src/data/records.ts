@@ -150,7 +150,18 @@ export interface MemberRec extends Rec {
   refId: string;
 }
 
+/** One per browser. It holds a random id and nothing about the person. */
+export interface VisitorRec extends Rec {
+  firstSeenAt: string;
+}
+
+export interface CounterRec extends Rec {
+  count: number;
+}
+
 export const keys = {
+  visitor: (id: string) => ({ pk: `VISITOR#${id}`, sk: 'META' }),
+  visitorCount: { pk: 'COUNTER#VISITORS', sk: 'META' },
   property: (id: string) => ({ pk: `PROPERTY#${id}`, sk: 'META' }),
   unit: (id: string) => ({ pk: `UNIT#${id}`, sk: 'META' }),
   application: (id: string) => ({ pk: `APPLICATION#${id}`, sk: 'META' }),
